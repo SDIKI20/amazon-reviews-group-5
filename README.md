@@ -58,6 +58,13 @@ reviewed and merged by another member.
 
 ## Part 2 — Report
 
+### Executive summary
+
+Customers are mostly happy: 74.5% of the 4.6 M reviews give 4 or 5 stars and the average rating
+stays around 4 stars every year since 1999. Most complaints target accessories and hardware
+(headsets, controllers, gift codes) rather than games, and reviews that mention a *refund* are
+negative 81% of the time. Review volume peaked in 2020 and has been going down since.
+
 ### Phase A findings
 
 #### Tasks 1–3: Data Cleaning, Filtering, and Grouping (SDIKI Smail)
@@ -134,3 +141,13 @@ Top product of each year (`row_number()` over `Window.partitionBy("year")`):
 
 Yearly growth (`F.lag("reviews")` over `Window.orderBy("year")`): +122.6% in 2013, +17.9% in 2019,
 +16.6% in 2020, then −8.2% in 2021 and −17.0% in 2022. The −54.7% of 2023 only reflects a partial year.
+
+### Member contributions
+
+| Member | Name | Tasks | What I did |
+|---|---|---|---|
+| A | SDIKI Smail | 1–3 | Loading and cleaning, Parquet copy, filtering, groupBy aggregations |
+| B | Aber Abdelatif | 4–5 | Joins with the product metadata, Spark SQL query on stores |
+| C | Salim Zaidi | 6–7 | Yearly charts, window functions (`row_number`, `lag`), fixes and README |
+| D | | 8 | |
+| E | | 9 | |
