@@ -80,3 +80,28 @@ reviewed and merged by another member.
 - Calculated review counts and percentages by rating.
 - Calculated average review text length by rating.
 - Compared average ratings for verified and non-verified purchases.
+
+#### Tasks 4–5: Joins and Spark SQL (Aber Abdelatif)
+
+**Task 4: Joins** (`parent_asin`, `inner` and `left_anti`)
+
+| Product | Reviews | Avg rating |
+|---|---|---|
+| amFilm Screen Protector for Nintendo Switch | 18,097 | 4.65 |
+| BENGOO Stereo Pro Gaming Headset | 17,301 | 4.18 |
+| DualShock 4 Wireless Controller (PS4) | 15,580 | 3.98 |
+| Xbox Live Gold: 1 Month Membership | 13,323 | 4.28 |
+| Grand Theft Auto V: Premium Edition (Xbox One) | 12,097 | 4.49 |
+
+- Reviews whose product is missing from the metadata: **0**.
+- Average rating by price: under \$20 → **4.08**, \$20–\$50 → **4.09**, over \$50 → **4.07**. Price has almost no effect.
+
+**Task 5: Stores with the most dissatisfied customers** (Spark SQL, stores with ≥ 5,000 reviews)
+
+| Store | Reviews | 1–2 star share |
+|---|---|---|
+| Roblox | 7,897 | 39.08% |
+| Encore | 7,270 | 37.24% |
+| Datel | 6,159 | 32.93% |
+| ASTRO Gaming | 14,855 | 32.61% |
+| Collective Minds | 5,453 | 31.49% |
