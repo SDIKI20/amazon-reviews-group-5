@@ -1,9 +1,68 @@
-# amazon-reviews
-Big Data Project - Amazon Review Sentiment
-# Author SDIKI SMAIL  
-## Tasks 1–3: Data Cleaning, Filtering, and Grouping
+# Amazon Review Sentiment — Group 5
 
-### Task 1: Loading and Cleaning
+Big Data project (Spark + ML), subject 5: **Amazon Review Sentiment**.
+Data team of an online video-game shop: *"What do customers say about our games and consoles?"*
+We answer with PySpark DataFrame queries over 4.6 million reviews.
+
+## Part 1 — Project
+
+### Team
+
+| Member | Name | Student ID | GitHub | Tasks |
+|---|---|---|---|---|
+| A | SDIKI Smail | | SDIKI20 | 1–3 |
+| B | Aber Abdelatif | | | 4–5 |
+| C | Salim Zaidi | | | 6–7 |
+| D | | | | 8 |
+| E | | | | 9 |
+
+### Setup
+
+- Java JDK **17** (not 21+), Python **3.11**
+- `pip install -r requirements.txt`
+- Download the data into `data/` (do **not** unzip, Spark reads `.gz` directly):
+
+```bash
+mkdir -p data && cd data
+curl -O https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Video_Games.jsonl.gz
+curl -O https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Video_Games.jsonl.gz
+```
+
+> The `datarepo.eng.ucsd.edu` links given in the subject currently return *404*; the
+> `mcauleylab.ucsd.edu` mirror above serves the same files.
+
+### Layout
+
+```
+README.md                    this file (project + report)
+Amazon_Reviews_GroupX.ipynb  the notebook (all tasks)
+requirements.txt             Python packages
+subject_job.py               (Phase B)
+output/                      charts, logs, screenshots
+data/                        datasets + Parquet copy (never committed)
+.gitignore
+```
+
+### Run
+
+```bash
+jupyter notebook Amazon_Reviews_GroupX.ipynb
+```
+
+Then *Kernel → Restart & Run All*. All paths are relative to the repository folder.
+
+### Git workflow
+
+One branch per task (e.g. `task6-task7-salim`), small commits, a Pull Request to `main`,
+reviewed and merged by another member.
+
+## Part 2 — Report
+
+### Phase A findings
+
+#### Tasks 1–3: Data Cleaning, Filtering, and Grouping (SDIKI Smail)
+
+**Task 1: Loading and Cleaning**
 - Loaded the Amazon Video Games reviews dataset using PySpark.
 - Removed the `images` column and reviews with empty text.
 - Created `date` and `year` from the timestamp.
@@ -12,12 +71,12 @@ Big Data Project - Amazon Review Sentiment
 - Rows after cleaning: 4,620,997
 - Date range: 1998-11-17 to 2023-09-12
 
-### Task 2: Filtering and Sorting
+**Task 2: Filtering and Sorting**
 - Selected the 10 reviews with the highest helpful votes.
 - Calculated the count and percentage of verified purchases.
 - Counted reviews containing "refund" and those rated 1 or 2 stars.
 
-### Task 3: Grouping with groupBy
+**Task 3: Grouping with groupBy**
 - Calculated review counts and percentages by rating.
 - Calculated average review text length by rating.
 - Compared average ratings for verified and non-verified purchases.
