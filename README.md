@@ -1,9 +1,75 @@
-# amazon-reviews
-Big Data Project - Amazon Review Sentiment
-# Author SDIKI SMAIL  
-## Tasks 1–3: Data Cleaning, Filtering, and Grouping
+# Amazon Review Sentiment — Group 5
 
-### Task 1: Loading and Cleaning
+Big Data project (Spark + ML), subject 5: **Amazon Review Sentiment**.
+Data team of an online video-game shop: *"What do customers say about our games and consoles?"*
+We answer with PySpark DataFrame queries over 4.6 million reviews.
+
+## Part 1 — Project
+
+### Team
+
+| Member | Name | Student ID | GitHub | Tasks |
+|---|---|---|---|---|
+| A | SDIKI Smail | | SDIKI20 | 1–3 |
+| B | Aber Abdelatif | | | 4–5 |
+| C | Salim Zaidi | | | 6–7 |
+| D | | | | 8 |
+| E | | | | 9 |
+
+### Setup
+
+- Java JDK **17** (not 21+), Python **3.11**
+- `pip install -r requirements.txt`
+- Download the data into `data/` (do **not** unzip, Spark reads `.gz` directly):
+
+```bash
+mkdir -p data && cd data
+curl -O https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Video_Games.jsonl.gz
+curl -O https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Video_Games.jsonl.gz
+```
+
+> The `datarepo.eng.ucsd.edu` links given in the subject currently return *404*; the
+> `mcauleylab.ucsd.edu` mirror above serves the same files.
+
+### Layout
+
+```
+README.md                    this file (project + report)
+Amazon_Reviews_GroupX.ipynb  the notebook (all tasks)
+requirements.txt             Python packages
+subject_job.py               (Phase B)
+output/                      charts, logs, screenshots
+data/                        datasets + Parquet copy (never committed)
+.gitignore
+```
+
+### Run
+
+```bash
+jupyter notebook Amazon_Reviews_GroupX.ipynb
+```
+
+Then *Kernel → Restart & Run All*. All paths are relative to the repository folder.
+
+### Git workflow
+
+One branch per task (e.g. `task6-task7-salim`), small commits, a Pull Request to `main`,
+reviewed and merged by another member.
+
+## Part 2 — Report
+
+### Executive summary
+
+Customers are mostly happy: 74.5% of the 4.6 M reviews give 4 or 5 stars and the average rating
+stays around 4 stars every year since 1999. Most complaints target accessories and hardware
+(headsets, controllers, gift codes) rather than games, and reviews that mention a *refund* are
+negative 81% of the time. Review volume peaked in 2020 and has been going down since.
+
+### Phase A findings
+
+#### Tasks 1–3: Data Cleaning, Filtering, and Grouping (SDIKI Smail)
+
+**Task 1: Loading and Cleaning**
 - Loaded the Amazon Video Games reviews dataset using PySpark.
 - Removed the `images` column and reviews with empty text.
 - Created `date` and `year` from the timestamp.
@@ -12,12 +78,76 @@ Big Data Project - Amazon Review Sentiment
 - Rows after cleaning: 4,620,997
 - Date range: 1998-11-17 to 2023-09-12
 
-### Task 2: Filtering and Sorting
+**Task 2: Filtering and Sorting**
 - Selected the 10 reviews with the highest helpful votes.
 - Calculated the count and percentage of verified purchases.
 - Counted reviews containing "refund" and those rated 1 or 2 stars.
 
-### Task 3: Grouping with groupBy
+**Task 3: Grouping with groupBy**
 - Calculated review counts and percentages by rating.
 - Calculated average review text length by rating.
 - Compared average ratings for verified and non-verified purchases.
+
+#### Tasks 4–5: Joins and Spark SQL (Aber Abdelatif)
+
+**Task 4: Joins** (`parent_asin`, `inner` and `left_anti`)
+
+| Product | Reviews | Avg rating |
+|---|---|---|
+| amFilm Screen Protector for Nintendo Switch | 18,097 | 4.65 |
+| BENGOO Stereo Pro Gaming Headset | 17,301 | 4.18 |
+| DualShock 4 Wireless Controller (PS4) | 15,580 | 3.98 |
+| Xbox Live Gold: 1 Month Membership | 13,323 | 4.28 |
+| Grand Theft Auto V: Premium Edition (Xbox One) | 12,097 | 4.49 |
+
+- Reviews whose product is missing from the metadata: **0**.
+- Average rating by price: under \$20 → **4.08**, \$20–\$50 → **4.09**, over \$50 → **4.07**. Price has almost no effect.
+
+**Task 5: Stores with the most dissatisfied customers** (Spark SQL, stores with ≥ 5,000 reviews)
+
+| Store | Reviews | 1–2 star share |
+|---|---|---|
+| Roblox | 7,897 | 39.08% |
+| Encore | 7,270 | 37.24% |
+| Datel | 6,159 | 32.93% |
+| ASTRO Gaming | 14,855 | 32.61% |
+| Collective Minds | 5,453 | 31.49% |
+
+#### Tasks 6–7: Charts and Window Functions (Salim Zaidi)
+
+**Task 6: Reviews and average rating per year**
+
+![Reviews per year](output/task6_reviews_per_year.png)
+
+![Average rating per year](output/task6_rating_per_year.png)
+
+Reviews grew slowly until 2012, more than doubled in 2013 and peaked at **521,375 in 2020**
+(COVID lockdowns), then went down in 2021 and 2022. The 2023 bar is small because the data stops
+in September 2023. The average rating stays between 3.8 and 4.2 stars every year (overall 4.05),
+with a slow decline since 2019.
+
+**Task 7: Window functions**
+
+Top product of each year (`row_number()` over `Window.partitionBy("year")`):
+
+| Year | #1 product | Reviews |
+|---|---|---|
+| 2018 | amFilm Screen Protector for Nintendo Switch | 4,385 |
+| 2019 | amFilm Screen Protector for Nintendo Switch | 3,735 |
+| 2020 | BENGOO Stereo Pro Gaming Headset | 4,346 |
+| 2021 | BENGOO Stereo Pro Gaming Headset | 5,189 |
+| 2022 | Meta Quest 2 VR headset | 3,763 |
+| 2023 | PlayStation 5 Console | 1,237 |
+
+Yearly growth (`F.lag("reviews")` over `Window.orderBy("year")`): +122.6% in 2013, +17.9% in 2019,
++16.6% in 2020, then −8.2% in 2021 and −17.0% in 2022. The −54.7% of 2023 only reflects a partial year.
+
+### Member contributions
+
+| Member | Name | Tasks | What I did |
+|---|---|---|---|
+| A | SDIKI Smail | 1–3 | Loading and cleaning, Parquet copy, filtering, groupBy aggregations |
+| B | Aber Abdelatif | 4–5 | Joins with the product metadata, Spark SQL query on stores |
+| C | Salim Zaidi | 6–7 | Yearly charts, window functions (`row_number`, `lag`), fixes and README |
+| D | | 8 | |
+| E | | 9 | |

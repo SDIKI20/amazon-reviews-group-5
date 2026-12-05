@@ -1,0 +1,6 @@
+# Course setup: Java JDK 17 + Python 3.11
+pyspark==3.5.*
+pandas<3
+matplotlib
+pyarrow
+jupyter
