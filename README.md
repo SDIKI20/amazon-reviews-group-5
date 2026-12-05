@@ -105,3 +105,32 @@ reviewed and merged by another member.
 | Datel | 6,159 | 32.93% |
 | ASTRO Gaming | 14,855 | 32.61% |
 | Collective Minds | 5,453 | 31.49% |
+
+#### Tasks 6–7: Charts and Window Functions (Salim Zaidi)
+
+**Task 6: Reviews and average rating per year**
+
+![Reviews per year](output/task6_reviews_per_year.png)
+
+![Average rating per year](output/task6_rating_per_year.png)
+
+Reviews grew slowly until 2012, more than doubled in 2013 and peaked at **521,375 in 2020**
+(COVID lockdowns), then went down in 2021 and 2022. The 2023 bar is small because the data stops
+in September 2023. The average rating stays between 3.8 and 4.2 stars every year (overall 4.05),
+with a slow decline since 2019.
+
+**Task 7: Window functions**
+
+Top product of each year (`row_number()` over `Window.partitionBy("year")`):
+
+| Year | #1 product | Reviews |
+|---|---|---|
+| 2018 | amFilm Screen Protector for Nintendo Switch | 4,385 |
+| 2019 | amFilm Screen Protector for Nintendo Switch | 3,735 |
+| 2020 | BENGOO Stereo Pro Gaming Headset | 4,346 |
+| 2021 | BENGOO Stereo Pro Gaming Headset | 5,189 |
+| 2022 | Meta Quest 2 VR headset | 3,763 |
+| 2023 | PlayStation 5 Console | 1,237 |
+
+Yearly growth (`F.lag("reviews")` over `Window.orderBy("year")`): +122.6% in 2013, +17.9% in 2019,
++16.6% in 2020, then −8.2% in 2021 and −17.0% in 2022. The −54.7% of 2023 only reflects a partial year.
