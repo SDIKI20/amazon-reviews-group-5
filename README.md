@@ -151,3 +151,41 @@ Yearly growth (`F.lag("reviews")` over `Window.orderBy("year")`): +122.6% in 201
 | C | Salim Zaidi | 6–7 | Yearly charts, window functions (`row_number`, `lag`), fixes and README |
 | D | | 8 | |
 | E | | 9 | |
+## Task 8 – Performance Comparison: JSON.GZ vs Parquet
+
+**Objective:**
+
+Compare the execution performance of Task 3 using the original JSON.GZ dataset and the cleaned Parquet dataset.
+
+**Methodology:**
+
+- Load the original JSON.GZ dataset and apply the same cleaning operations as Task 1.
+- Load the cleaned Parquet dataset.
+- Execute the three Task 3 analyses on both datasets.
+- Measure execution time using Python's `time.perf_counter()`.
+- Compare the number of partitions using `df.rdd.getNumPartitions()`.
+
+**Results:**
+
+| Performance Metric | JSON.GZ | Parquet |
+|---|---:|---:|
+| Execution Time | 200.19 seconds | 26.54 seconds |
+| Number of Partitions | 1 | 9 |
+| Number of Reviews | 4,620,997 | 4,620,997 |
+
+**Performance Improvement:**
+
+Parquet is approximately **7.55 times faster** than JSON.GZ, reducing execution time by **86.74%**.
+
+**Conclusion:**
+
+The results demonstrate that Parquet provides better performance than JSON.GZ for our analytical workload. Its columnar storage format and the availability of multiple partitions help improve Spark processing efficiency.
+
+Both formats produced identical results for the three Task 3 analyses, confirming that the data cleaning and conversion process preserved the analytical results.
+| Member | Name | Tasks | What I did |
+|---|---|---|---|
+| A | SDIKI Smail | 1–3 | Loading and cleaning, Parquet copy, filtering, groupBy aggregations |
+| B | Aber Abdelatif | 4–5 | Joins with the product metadata, Spark SQL query on stores |
+| C | Salim Zaidi | 6–7 | Yearly charts, window functions (`row_number`, `lag`), fixes and README |
+| D | baslimane elhoussein  | 8  | |
+| E | | 9 | |
