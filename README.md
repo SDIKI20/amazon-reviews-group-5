@@ -13,7 +13,7 @@ We answer with PySpark DataFrame queries over 4.6 million reviews.
 | A | SDIKI Smail | | SDIKI20 | 1–3 |
 | B | Aber Abdelatif | | | 4–5 |
 | C | Salim Zaidi | | | 6–7 |
-| D | | | | 8 |
+| D | baslimane elhoussein | | | 8 |
 | E | | | | 9 |
 
 ### Setup
