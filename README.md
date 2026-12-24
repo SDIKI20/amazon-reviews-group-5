@@ -162,13 +162,14 @@ Compare the execution performance of Task 3 using the original JSON.GZ dataset a
 
 | Performance Metric | JSON.GZ | Parquet |
 |---|---:|---:|
-| Execution Time | 200.19 seconds | 26.54 seconds |
-| Number of Partitions | 1 | 9 |
+| Execution Time | 86.07 seconds | 2.2 seconds |
+| Number of Partitions | 1 | 12 |
 | Number of Reviews | 4,620,997 | 4,620,997 |
 
 **Performance Improvement:**
 
-Parquet is approximately **7.55 times faster** than JSON.GZ, reducing execution time by **86.74%**.
+Parquet is approximately **39 times faster** than JSON.GZ, reducing execution time by **97.45%**
+(laptop with 12 cores, `local[*]`; on Google Colab with `local[2]` we measured 200.19 s vs 26.54 s).
 
 **Conclusion:**
 
