@@ -144,7 +144,7 @@ Yearly growth (`F.lag("reviews")` over `Window.orderBy("year")`): +122.6% in 201
 
 ### Phase B findings
 
-#### Task 8: Performance Comparison — JSON.GZ vs Parquet (Baslimane Elhoussein)
+#### Task 8: Performance Comparison — JSON.GZ vs Parquet (Baslimane Elhoussein, Salim Zaidi)
 
 **Objective:**
 
@@ -177,12 +177,28 @@ The results demonstrate that Parquet provides better performance than JSON.GZ fo
 
 Both formats produced identical results for the three Task 3 analyses, confirming that the data cleaning and conversion process preserved the analytical results.
 
+**local[1] vs local[*], 3 runs each** (Salim Zaidi)
+
+Task 3 timed 3 times per setting; the timer stops after actions (`count`, `collect`). Results are saved in `output/task8_timings.csv`.
+
+| Setting | Partitions | Run 1 | Run 2 | Run 3 | Average |
+|---|---|---|---|---|---|
+| local[1] .jsonl.gz | 1 | 84.62 s | 82.09 s | 82.04 s | **82.92 s** |
+| local[*] .jsonl.gz | 1 | 83.99 s | 81.84 s | 81.91 s | **82.58 s** |
+| local[1] Parquet copy | 9 | 9.30 s | 9.17 s | 9.15 s | **9.21 s** |
+| local[*] Parquet copy | 12 | 3.89 s | 1.58 s | 1.61 s | **2.36 s** |
+
+- A `.gz` file cannot be split: Spark reads it in **1 partition**, so more cores give **no gain** (82.9 s vs 82.6 s).
+- Parquet is split into many partitions, so more cores make it about **4× faster** (9.2 s → 2.4 s).
+- On all cores, Parquet is about **35× faster** than the original JSON.GZ file.
+- **Conclusion:** convert to Parquet first; extra cores only help when the data has many partitions.
+
 ### Member contributions
 
 | Member | Name | Tasks | What I did |
 |---|---|---|---|
 | A | SDIKI Smail | 1–3 | Loading and cleaning, Parquet copy, filtering, groupBy aggregations |
 | B | Aber Abdelatif | 4–5 | Joins with the product metadata, Spark SQL query on stores |
-| C | Salim Zaidi | 6–7 | Yearly charts, window functions (`row_number`, `lag`), fixes and README |
+| C | Salim Zaidi | 6–7, 8 | Yearly charts, window functions (`row_number`, `lag`), Task 8 benchmark (local[1] vs local[*], 3 runs), fixes and README |
 | D | Baslimane Elhoussein | 8 | Performance comparison of Task 3 on JSON.GZ vs Parquet |
 | E | | 9 | |
