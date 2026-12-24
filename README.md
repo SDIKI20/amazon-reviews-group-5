@@ -11,9 +11,9 @@ We answer with PySpark DataFrame queries over 4.6 million reviews.
 | Member | Name | Student ID | GitHub | Tasks |
 |---|---|---|---|---|
 | A | SDIKI Smail | | [SDIKI20](https://github.com/SDIKI20) | 1–3 |
-| B | Aber Abdelatif | | | 4–5 |
+| B | Aber Abdelatif | | [aberabdelatif](https://github.com/aberabdelatif) | 4–5 |
 | C | Salim Zaidi | | [zedsalim](https://github.com/zedsalim) | 6–7 |
-| D | Baslimane Elhoussein | | | 8 |
+| D | Baslimane Elhoussein | | [hoxine11](https://github.com/hoxine11) | 8 |
 | E | | | | 9 |
 
 ### Setup
