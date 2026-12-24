@@ -13,7 +13,7 @@ We answer with PySpark DataFrame queries over 4.6 million reviews.
 | A | SDIKI Smail | | SDIKI20 | 1–3 |
 | B | Aber Abdelatif | | | 4–5 |
 | C | Salim Zaidi | | | 6–7 |
-| D | baslimane elhoussein | | | 8 |
+| D | Baslimane Elhoussein | | | 8 |
 | E | | | | 9 |
 
 ### Setup
@@ -142,16 +142,9 @@ Top product of each year (`row_number()` over `Window.partitionBy("year")`):
 Yearly growth (`F.lag("reviews")` over `Window.orderBy("year")`): +122.6% in 2013, +17.9% in 2019,
 +16.6% in 2020, then −8.2% in 2021 and −17.0% in 2022. The −54.7% of 2023 only reflects a partial year.
 
-### Member contributions
+### Phase B findings
 
-| Member | Name | Tasks | What I did |
-|---|---|---|---|
-| A | SDIKI Smail | 1–3 | Loading and cleaning, Parquet copy, filtering, groupBy aggregations |
-| B | Aber Abdelatif | 4–5 | Joins with the product metadata, Spark SQL query on stores |
-| C | Salim Zaidi | 6–7 | Yearly charts, window functions (`row_number`, `lag`), fixes and README |
-| D | | 8 | |
-| E | | 9 | |
-## Task 8 – Performance Comparison: JSON.GZ vs Parquet
+#### Task 8: Performance Comparison — JSON.GZ vs Parquet (Baslimane Elhoussein)
 
 **Objective:**
 
@@ -182,10 +175,13 @@ Parquet is approximately **7.55 times faster** than JSON.GZ, reducing execution 
 The results demonstrate that Parquet provides better performance than JSON.GZ for our analytical workload. Its columnar storage format and the availability of multiple partitions help improve Spark processing efficiency.
 
 Both formats produced identical results for the three Task 3 analyses, confirming that the data cleaning and conversion process preserved the analytical results.
+
+### Member contributions
+
 | Member | Name | Tasks | What I did |
 |---|---|---|---|
 | A | SDIKI Smail | 1–3 | Loading and cleaning, Parquet copy, filtering, groupBy aggregations |
 | B | Aber Abdelatif | 4–5 | Joins with the product metadata, Spark SQL query on stores |
 | C | Salim Zaidi | 6–7 | Yearly charts, window functions (`row_number`, `lag`), fixes and README |
-| D | baslimane elhoussein  | 8  | |
+| D | Baslimane Elhoussein | 8 | Performance comparison of Task 3 on JSON.GZ vs Parquet |
 | E | | 9 | |
