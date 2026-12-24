@@ -10,10 +10,10 @@ We answer with PySpark DataFrame queries over 4.6 million reviews.
 
 | Member | Name | Student ID | GitHub | Tasks |
 |---|---|---|---|---|
-| A | SDIKI Smail | | SDIKI20 | 1–3 |
-| B | Aber Abdelatif | | | 4–5 |
-| C | Salim Zaidi | | | 6–7 |
-| D | baslimane elhoussein | | | 8 |
+| A | SDIKI Smail | | [SDIKI20](https://github.com/SDIKI20) | 1–3 |
+| B | Aber Abdelatif | | [aberabdelatif](https://github.com/aberabdelatif) | 4–5 |
+| C | Salim Zaidi | | [zedsalim](https://github.com/zedsalim) | 6–7 |
+| D | Baslimane Elhoussein | | [hoxine11](https://github.com/hoxine11) | 8 |
 | E | | | | 9 |
 
 ### Setup
@@ -142,16 +142,9 @@ Top product of each year (`row_number()` over `Window.partitionBy("year")`):
 Yearly growth (`F.lag("reviews")` over `Window.orderBy("year")`): +122.6% in 2013, +17.9% in 2019,
 +16.6% in 2020, then −8.2% in 2021 and −17.0% in 2022. The −54.7% of 2023 only reflects a partial year.
 
-### Member contributions
+### Phase B findings
 
-| Member | Name | Tasks | What I did |
-|---|---|---|---|
-| A | SDIKI Smail | 1–3 | Loading and cleaning, Parquet copy, filtering, groupBy aggregations |
-| B | Aber Abdelatif | 4–5 | Joins with the product metadata, Spark SQL query on stores |
-| C | Salim Zaidi | 6–7 | Yearly charts, window functions (`row_number`, `lag`), fixes and README |
-| D | | 8 | |
-| E | | 9 | |
-## Task 8 – Performance Comparison: JSON.GZ vs Parquet
+#### Task 8: Performance Comparison — JSON.GZ vs Parquet (Baslimane Elhoussein, Salim Zaidi)
 
 **Objective:**
 
@@ -169,23 +162,43 @@ Compare the execution performance of Task 3 using the original JSON.GZ dataset a
 
 | Performance Metric | JSON.GZ | Parquet |
 |---|---:|---:|
-| Execution Time | 200.19 seconds | 26.54 seconds |
-| Number of Partitions | 1 | 9 |
+| Execution Time | 86.07 seconds | 2.2 seconds |
+| Number of Partitions | 1 | 12 |
 | Number of Reviews | 4,620,997 | 4,620,997 |
 
 **Performance Improvement:**
 
-Parquet is approximately **7.55 times faster** than JSON.GZ, reducing execution time by **86.74%**.
+Parquet is approximately **39 times faster** than JSON.GZ, reducing execution time by **97.45%**
+(laptop with 12 cores, `local[*]`; on Google Colab with `local[2]` we measured 200.19 s vs 26.54 s).
 
 **Conclusion:**
 
 The results demonstrate that Parquet provides better performance than JSON.GZ for our analytical workload. Its columnar storage format and the availability of multiple partitions help improve Spark processing efficiency.
 
 Both formats produced identical results for the three Task 3 analyses, confirming that the data cleaning and conversion process preserved the analytical results.
+
+**local[1] vs local[*], 3 runs each** (Salim Zaidi)
+
+Task 3 timed 3 times per setting; the timer stops after actions (`count`, `collect`). Results are saved in `output/task8_timings.csv`.
+
+| Setting | Partitions | Run 1 | Run 2 | Run 3 | Average |
+|---|---|---|---|---|---|
+| local[1] .jsonl.gz | 1 | 84.62 s | 82.09 s | 82.04 s | **82.92 s** |
+| local[*] .jsonl.gz | 1 | 83.99 s | 81.84 s | 81.91 s | **82.58 s** |
+| local[1] Parquet copy | 9 | 9.30 s | 9.17 s | 9.15 s | **9.21 s** |
+| local[*] Parquet copy | 12 | 3.89 s | 1.58 s | 1.61 s | **2.36 s** |
+
+- A `.gz` file cannot be split: Spark reads it in **1 partition**, so more cores give **no gain** (82.9 s vs 82.6 s).
+- Parquet is split into many partitions, so more cores make it about **4× faster** (9.2 s → 2.4 s).
+- On all cores, Parquet is about **35× faster** than the original JSON.GZ file.
+- **Conclusion:** convert to Parquet first; extra cores only help when the data has many partitions.
+
+### Member contributions
+
 | Member | Name | Tasks | What I did |
 |---|---|---|---|
 | A | SDIKI Smail | 1–3 | Loading and cleaning, Parquet copy, filtering, groupBy aggregations |
 | B | Aber Abdelatif | 4–5 | Joins with the product metadata, Spark SQL query on stores |
-| C | Salim Zaidi | 6–7 | Yearly charts, window functions (`row_number`, `lag`), fixes and README |
-| D | baslimane elhoussein  | 8  | |
+| C | Salim Zaidi | 6–7, 8 | Yearly charts, window functions (`row_number`, `lag`), Task 8 benchmark (local[1] vs local[*], 3 runs), fixes and README |
+| D | Baslimane Elhoussein | 8 | Performance comparison of Task 3 on JSON.GZ vs Parquet |
 | E | | 9 | |
