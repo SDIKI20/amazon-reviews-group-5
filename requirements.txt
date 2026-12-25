@@ -4,3 +4,5 @@ pandas<3
 matplotlib
 pyarrow
 jupyter
+# PySpark 3.5 needs distutils, removed in Python 3.12+
+setuptools
