@@ -14,7 +14,7 @@ We answer with PySpark DataFrame queries over 4.6 million reviews.
 | B | Aber Abdelatif | | [aberabdelatif](https://github.com/aberabdelatif) | 4–5 |
 | C | Salim Zaidi | | [zedsalim](https://github.com/zedsalim) | 6–7 |
 | D | Baslimane Elhoussein | | [hoxine11](https://github.com/hoxine11) | 8 |
-| E | Tellai EL Amine| | [milaminlord] (https://github.com/milaminlord)| 9 |
+| E | Tellai El Amine | | [milaminlord](https://github.com/milaminlord) | 9 |
 
 ### Setup
 
