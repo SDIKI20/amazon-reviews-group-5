@@ -14,7 +14,7 @@ We answer with PySpark DataFrame queries over 4.6 million reviews.
 | B | Aber Abdelatif | | [aberabdelatif](https://github.com/aberabdelatif) | 4–5 |
 | C | Salim Zaidi | | [zedsalim](https://github.com/zedsalim) | 6–7 |
 | D | Baslimane Elhoussein | | [hoxine11](https://github.com/hoxine11) | 8 |
-| E | | | | 9 |
+| E | Tellai EL Amine| | [milaminlord] (https://github.com/milaminlord)| 9 |
 
 ### Setup
 
@@ -193,6 +193,41 @@ Task 3 timed 3 times per setting; the timer stops after actions (`count`, `colle
 - On all cores, Parquet is about **35× faster** than the original JSON.GZ file.
 - **Conclusion:** convert to Parquet first; extra cores only help when the data has many partitions.
 
+#### Task 9: Words of Unhappy Customers (Tellai El Amine)
+
+Random samples of 50,000 negative (1–2 stars) and 50,000 positive (5 stars) reviews.
+HTML tags, words of 1–2 letters and English stop words are removed, then the top 20 words are compared.
+
+| Rank | Negative | Count | Positive | Count |
+|---|---|---|---|---|
+| 1 | game | 33,642 | game | 25,611 |
+| 2 | one | 14,265 | great | 16,826 |
+| 3 | like | 12,181 | like | 9,715 |
+| 4 | work | 11,486 | one | 9,642 |
+| 5 | get | 11,416 | good | 9,258 |
+| 6 | even | 9,221 | games | 7,946 |
+| 7 | play | 8,723 | love | 7,279 |
+| 8 | controller | 8,637 | play | 6,887 |
+| 9 | time | 8,163 | get | 6,139 |
+| 10 | games | 7,767 | really | 6,088 |
+| 11 | use | 7,202 | works | 6,046 |
+| 12 | good | 7,071 | well | 5,958 |
+| 13 | buy | 6,913 | time | 5,255 |
+| 14 | product | 6,476 | use | 5,023 |
+| 15 | really | 6,260 | fun | 4,893 |
+| 16 | money | 6,099 | controller | 4,883 |
+| 17 | mouse | 5,891 | much | 4,639 |
+| 18 | back | 5,747 | also | 4,347 |
+| 19 | bought | 5,600 | product | 3,952 |
+| 20 | first | 5,574 | new | 3,871 |
+
+**Only in the negative top 20:** work, even, buy, money, mouse, back, bought, first.
+
+Unhappy customers seem to complain mostly about products that do not work properly ("work": 11,486 mentions).
+Accessories stand out: "controller" appears about 1.8 times as often as in positive reviews, and "mouse" is only in the negative list.
+"Money", "buy" and "back" suggest regret about the purchase or a wish to return it.
+These are single words without context, so the explanations are interpretations.
+
 ### Member contributions
 
 | Member | Name | Tasks | What I did |
@@ -201,4 +236,4 @@ Task 3 timed 3 times per setting; the timer stops after actions (`count`, `colle
 | B | Aber Abdelatif | 4–5 | Joins with the product metadata, Spark SQL query on stores |
 | C | Salim Zaidi | 6–7, 8 | Yearly charts, window functions (`row_number`, `lag`), Task 8 benchmark (local[1] vs local[*], 3 runs), fixes and README |
 | D | Baslimane Elhoussein | 8 | Performance comparison of Task 3 on JSON.GZ vs Parquet |
-| E | | 9 | |
+| E | Tellai El Amine | 9 | Word frequency comparison of negative and positive reviews |
