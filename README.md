@@ -162,13 +162,13 @@ Compare the execution performance of Task 3 using the original JSON.GZ dataset a
 
 | Performance Metric | JSON.GZ | Parquet |
 |---|---:|---:|
-| Execution Time | 86.07 seconds | 2.2 seconds |
+| Execution Time | 84.54 seconds | 2.03 seconds |
 | Number of Partitions | 1 | 12 |
 | Number of Reviews | 4,620,997 | 4,620,997 |
 
 **Performance Improvement:**
 
-Parquet is approximately **39 times faster** than JSON.GZ, reducing execution time by **97.45%**
+Parquet is approximately **42 times faster** than JSON.GZ, reducing execution time by **97.6%**
 (laptop with 12 cores, `local[*]`; on Google Colab with `local[2]` we measured 200.19 s vs 26.54 s).
 
 **Conclusion:**
@@ -183,14 +183,14 @@ Task 3 timed 3 times per setting; the timer stops after actions (`count`, `colle
 
 | Setting | Partitions | Run 1 | Run 2 | Run 3 | Average |
 |---|---|---|---|---|---|
-| local[1] .jsonl.gz | 1 | 84.62 s | 82.09 s | 82.04 s | **82.92 s** |
-| local[*] .jsonl.gz | 1 | 83.99 s | 81.84 s | 81.91 s | **82.58 s** |
-| local[1] Parquet copy | 9 | 9.30 s | 9.17 s | 9.15 s | **9.21 s** |
-| local[*] Parquet copy | 12 | 3.89 s | 1.58 s | 1.61 s | **2.36 s** |
+| local[1] .jsonl.gz | 1 | 84.83 s | 84.78 s | 84.64 s | **84.75 s** |
+| local[*] .jsonl.gz | 1 | 84.90 s | 84.47 s | 84.04 s | **84.47 s** |
+| local[1] Parquet copy | 9 | 7.34 s | 7.20 s | 7.17 s | **7.24 s** |
+| local[*] Parquet copy | 12 | 1.77 s | 1.51 s | 1.46 s | **1.58 s** |
 
-- A `.gz` file cannot be split: Spark reads it in **1 partition**, so more cores give **no gain** (82.9 s vs 82.6 s).
-- Parquet is split into many partitions, so more cores make it about **4× faster** (9.2 s → 2.4 s).
-- On all cores, Parquet is about **35× faster** than the original JSON.GZ file.
+- A `.gz` file cannot be split: Spark reads it in **1 partition**, so more cores give **no gain** (84.8 s vs 84.5 s).
+- Parquet is split into many partitions, so more cores make it about **4.6× faster** (7.2 s → 1.6 s).
+- On all cores, Parquet is about **53× faster** than the original JSON.GZ file.
 - **Conclusion:** convert to Parquet first; extra cores only help when the data has many partitions.
 
 #### Task 9: Words of Unhappy Customers (Tellai El Amine)
