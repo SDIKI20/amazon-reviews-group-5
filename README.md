@@ -200,33 +200,34 @@ HTML tags, words of 1–2 letters and English stop words are removed, then the t
 
 | Rank | Negative | Count | Positive | Count |
 |---|---|---|---|---|
-| 1 | game | 33,642 | game | 25,611 |
-| 2 | one | 14,265 | great | 16,826 |
-| 3 | like | 12,181 | like | 9,715 |
-| 4 | work | 11,486 | one | 9,642 |
-| 5 | get | 11,416 | good | 9,258 |
-| 6 | even | 9,221 | games | 7,946 |
-| 7 | play | 8,723 | love | 7,279 |
-| 8 | controller | 8,637 | play | 6,887 |
-| 9 | time | 8,163 | get | 6,139 |
-| 10 | games | 7,767 | really | 6,088 |
-| 11 | use | 7,202 | works | 6,046 |
-| 12 | good | 7,071 | well | 5,958 |
-| 13 | buy | 6,913 | time | 5,255 |
-| 14 | product | 6,476 | use | 5,023 |
-| 15 | really | 6,260 | fun | 4,893 |
-| 16 | money | 6,099 | controller | 4,883 |
-| 17 | mouse | 5,891 | much | 4,639 |
-| 18 | back | 5,747 | also | 4,347 |
-| 19 | bought | 5,600 | product | 3,952 |
-| 20 | first | 5,574 | new | 3,871 |
+| 1 | game | 33,453 | game | 26,086 |
+| 2 | one | 14,665 | great | 16,707 |
+| 3 | like | 12,033 | one | 9,912 |
+| 4 | work | 11,444 | like | 9,543 |
+| 5 | get | 11,396 | good | 8,980 |
+| 6 | even | 9,375 | games | 7,910 |
+| 7 | play | 8,871 | love | 7,304 |
+| 8 | controller | 8,602 | play | 6,893 |
+| 9 | time | 8,302 | get | 6,376 |
+| 10 | games | 7,587 | works | 6,125 |
+| 11 | use | 7,411 | well | 6,117 |
+| 12 | good | 7,238 | really | 6,065 |
+| 13 | buy | 7,209 | time | 5,419 |
+| 14 | product | 6,185 | use | 5,046 |
+| 15 | really | 6,145 | controller | 4,961 |
+| 16 | money | 6,012 | fun | 4,900 |
+| 17 | first | 5,783 | much | 4,549 |
+| 18 | bought | 5,730 | also | 4,513 |
+| 19 | mouse | 5,701 | new | 4,054 |
+| 20 | back | 5,582 | best | 3,842 |
 
-**Only in the negative top 20:** work, even, buy, money, mouse, back, bought, first.
+**Only in the negative top 20:** work, even, buy, product, money, first, bought, mouse, back.
 
-Unhappy customers seem to complain mostly about products that do not work properly ("work": 11,486 mentions).
-Accessories stand out: "controller" appears about 1.8 times as often as in positive reviews, and "mouse" is only in the negative list.
+Unhappy customers seem to complain mostly about products that do not work properly ("work": 11,444 mentions).
+Accessories stand out: "controller" appears about 1.7 times as often as in positive reviews, and "mouse" is only in the negative list.
 "Money", "buy" and "back" suggest regret about the purchase or a wish to return it.
 These are single words without context, so the explanations are interpretations.
+The random sample depends on how Spark splits the data, so the counts can change slightly on another machine.
 
 ### Member contributions
 
