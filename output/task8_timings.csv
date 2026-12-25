@@ -1,5 +1,5 @@
 Setting,Partitions,Run 1,Run 2,Run 3,Average
-local[1] .jsonl.gz,1,86.2,85.33,89.06,86.86
-local[*] .jsonl.gz,1,85.68,83.11,82.84,83.88
-local[1] Parquet copy,9,7.99,7.15,7.15,7.43
-local[*] Parquet copy,12,1.8,1.79,1.48,1.69
+local[1] .jsonl.gz,1,84.83,84.78,84.64,84.75
+local[*] .jsonl.gz,1,84.9,84.47,84.04,84.47
+local[1] Parquet copy,9,7.34,7.2,7.17,7.24
+local[*] Parquet copy,12,1.77,1.51,1.46,1.58
